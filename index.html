@@ -3687,11 +3687,11 @@ function openPrintWindowHTML(o){
     body{font-family:'Segoe UI',Arial,sans-serif;background:#fff;color:#1a1408;padding:20px}
     @page{margin:15mm 12mm;size:letter}
     @media print{body{padding:0}.no-print{display:none!important}}
-    .header-bar{background:#12100a;color:#f0d880;padding:18px 20px;border-radius:8px 8px 0 0;display:flex;align-items:center;justify-content:space-between;margin-bottom:0}
-    .gold-line{height:3px;background:linear-gradient(90deg,#b48226,#e8c56e,#b48226);margin-bottom:18px}
-    .logo-circle{width:48px;height:48px;border-radius:50%;background:#d4af37;display:flex;align-items:center;justify-content:center;overflow:hidden;font-size:20px;font-weight:900;color:#12100a;flex-shrink:0}
+    .header-bar{background:#fff;color:#1a1408;padding:18px 0;border-bottom:2px solid #b48226;display:flex;align-items:center;justify-content:space-between;margin-bottom:0}
+    .gold-line{height:0;margin-bottom:18px}
+    .logo-circle{width:48px;height:48px;border-radius:50%;background:#fff;border:1px solid #d4af37;display:flex;align-items:center;justify-content:center;overflow:hidden;font-size:20px;font-weight:900;color:#12100a;flex-shrink:0}
     .logo-circle img{width:100%;height:100%;object-fit:contain}
-    h1{font-family:Georgia,serif;font-size:22px;color:#f0d880;margin:0}
+    h1{font-family:Georgia,serif;font-size:22px;color:#b48226;margin:0}
     .section{margin-bottom:14px}
     .info-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px}
     .info-box{background:#f9f6f0;border:1px solid #e0d8c8;border-radius:6px;padding:12px}
@@ -3699,13 +3699,13 @@ function openPrintWindowHTML(o){
     .info-box .val{font-size:13px;font-weight:600;color:#1a1408}
     .info-box .sub{font-size:11px;color:#666;margin-top:2px}
     table{width:100%;border-collapse:collapse;margin-bottom:14px}
-    thead tr{background:#12100a;color:#f0d880}
+    thead tr{background:#fff;color:#1a1408;border-top:1.5px solid #b48226;border-bottom:1.5px solid #b48226}
     thead th{padding:8px 10px;font-size:10px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;text-align:left}
     thead th:not(:first-child){text-align:right}
     .totals-section{display:flex;justify-content:flex-end}
     .totals-box{width:220px}
     .total-row{display:flex;justify-content:space-between;padding:4px 0;font-size:12px;color:#555}
-    .total-final{display:flex;justify-content:space-between;background:#12100a;color:#f0d880;padding:8px 12px;border-radius:6px;font-size:15px;font-weight:700;margin-top:6px}
+    .total-final{display:flex;justify-content:space-between;background:#fff;color:#1a1408;border:1.5px solid #b48226;padding:8px 12px;border-radius:6px;font-size:15px;font-weight:700;margin-top:6px}
     .footer-note{margin-top:20px;text-align:center;font-size:11px;color:#888;border-top:1px solid #e0d8c8;padding-top:12px}
     .void-banner{background:#c0392b;color:#fff;text-align:center;padding:10px;font-size:14px;font-weight:700;letter-spacing:2px;border-radius:6px;margin-bottom:14px}
     .print-btn{background:linear-gradient(135deg,#b48226,#d4af37);border:none;color:#13100a;padding:10px 22px;font-size:14px;font-weight:700;border-radius:8px;cursor:pointer;margin-right:8px}
@@ -3720,15 +3720,15 @@ function openPrintWindowHTML(o){
     <div style="display:flex;align-items:center;gap:14px">
       <div class="logo-circle">${logoSrc?`<img src="${logoSrc}" alt="logo"/>`:(co.name||'P')[0].toUpperCase()}</div>
       <div>
-        <div style="font-family:Georgia,serif;font-size:16px;font-weight:700;color:#f0d880">${co.name||'Pleaseme'}</div>
-        ${co.email?`<div style="font-size:11px;color:#c8b87a;margin-top:2px">${co.email}</div>`:''}
-        ${co.whatsapp?`<div style="font-size:11px;color:#c8b87a">Tel: ${co.whatsapp}</div>`:''}
+        <div style="font-family:Georgia,serif;font-size:16px;font-weight:700;color:#1a1408">${co.name||'Pleaseme'}</div>
+        ${co.email?`<div style="font-size:11px;color:#666;margin-top:2px">${co.email}</div>`:''}
+        ${co.whatsapp?`<div style="font-size:11px;color:#666">Tel: ${co.whatsapp}</div>`:''}
       </div>
     </div>
     <div style="text-align:right">
       <h1>FACTURA</h1>
-      <div style="font-size:12px;color:#c8b87a;margin-top:4px">No. ${invNum}</div>
-      <div style="font-size:11px;color:#c8b87a">${new Date(o.created_at||Date.now()).toLocaleDateString('es')}</div>
+      <div style="font-size:12px;color:#666;margin-top:4px">No. ${invNum}</div>
+      <div style="font-size:11px;color:#666">${new Date(o.created_at||Date.now()).toLocaleDateString('es')}</div>
       <div style="display:inline-block;margin-top:5px;padding:3px 10px;border-radius:20px;font-size:10px;font-weight:700;background:${statusColors[st]||'#555'};color:#fff">${statusLabels[st]||st}</div>
     </div>
   </div>
@@ -3874,24 +3874,22 @@ function buildInvoicePDF(o){
     function tr(r,g,b){ doc.setTextColor(r,g,b); }
 
     function drawFooter(){
-      fr.apply(null,DARK); doc.rect(0,H-FOOTER_H,W,FOOTER_H,'F');
-      fr.apply(null,GOLD); doc.rect(0,H-FOOTER_H,W,0.5,'F');
-      fr.apply(null,GOLD); doc.rect(0,H-1.5,W,1.5,'F');
+      // Pie sin fondo (ahorra tóner): solo una línea dorada fina
+      dr.apply(null,GOLD); doc.setLineWidth(0.3); doc.line(M,H-FOOTER_H,W-M,H-FOOTER_H);
       doc.setFont('helvetica','normal'); doc.setFontSize(7.5);
-      doc.setTextColor(175,160,130);
+      tr.apply(null,GRAY);
       doc.text('Gracias por su preferencia — '+(co.name||'Pleaseme'),W/2,H-9,{align:'center'});
-      doc.setFontSize(6); doc.setTextColor(100,88,65);
+      doc.setFontSize(6); tr.apply(null,LGRAY);
       doc.text('Generado: '+new Date().toLocaleDateString('es')+' · '+invNum+' · Pág. '+pageNum,W/2,H-4,{align:'center'});
     }
 
     function newPage(){
       drawFooter(); doc.addPage(); pageNum++;
       fr.apply(null,WHITE); doc.rect(0,0,W,H,'F');
-      fr.apply(null,DARK);  doc.rect(0,0,W,9,'F');
-      fr.apply(null,GOLD);  doc.rect(0,0,W,1.8,'F');
-      doc.setFont('helvetica','bold'); doc.setFontSize(7.5); tr.apply(null,GOLDF);
+      dr.apply(null,GOLD); doc.setLineWidth(0.3); doc.line(M,9,W-M,9);
+      doc.setFont('helvetica','bold'); doc.setFontSize(7.5); tr.apply(null,DARK);
       doc.text((co.name||'Pleaseme')+' — '+invNum,M,6.5);
-      doc.setTextColor(160,148,120);
+      tr.apply(null,GRAY);
       doc.text('Pág. '+pageNum,W-M,6.5,{align:'right'});
       return 14;
     }
@@ -3901,13 +3899,12 @@ function buildInvoicePDF(o){
     // ── Página 1 ──
     fr.apply(null,WHITE); doc.rect(0,0,W,H,'F');
     var HDR=38;
-    fr.apply(null,DARK); doc.rect(0,0,W,HDR,'F');
-    fr.apply(null,GOLD); doc.rect(0,0,W,2.5,'F');
-    fr.apply(null,GOLD); doc.rect(W-2,0,2,HDR,'F');
+    // Encabezado claro (sin franja negra → ahorra tóner): fondo blanco + línea dorada fina
+    dr.apply(null,GOLD); doc.setLineWidth(0.6); doc.line(M,HDR-1,W-M,HDR-1);
 
-    // Logo (cuadrado redondeado)
+    // Logo (cuadrado redondeado, solo contorno)
     var LX=M, LY=4, LS=HDR-8;
-    fr.apply(null,GOLD2); doc.roundedRect(LX,LY,LS,LS,3,3,'F');
+    dr.apply(null,GOLD2); doc.setLineWidth(0.4); doc.roundedRect(LX,LY,LS,LS,3,3,'S');
 
     // ── Logo en PDF ──
     var logoSrc = (co._logoB64||co.logoB64||co.logo_b64||co.logo||'').trim();
@@ -3935,17 +3932,17 @@ function buildInvoicePDF(o){
     }
 
     var EX=LX+LS+6, CY=HDR/2+1;
-    doc.setFont('helvetica','bold'); doc.setFontSize(13); tr.apply(null,GOLDF);
+    doc.setFont('helvetica','bold'); doc.setFontSize(13); tr.apply(null,DARK);
     doc.text(co.name||'Pleaseme',EX,CY-3);
-    doc.setFont('helvetica','normal'); doc.setFontSize(7.5); doc.setTextColor(185,170,140);
+    doc.setFont('helvetica','normal'); doc.setFontSize(7.5); tr.apply(null,GRAY);
     var ey=CY+4;
     if(co.email){    doc.text(co.email,EX,ey);          ey+=4.5; }
     if(co.whatsapp){ doc.text('Tel: '+co.whatsapp,EX,ey); }
 
     var RX=W-M-2;
-    doc.setFont('helvetica','bold'); doc.setFontSize(20); tr.apply(null,GOLDF);
+    doc.setFont('helvetica','bold'); doc.setFontSize(20); tr.apply(null,GOLD);
     doc.text('FACTURA',RX,CY-2,{align:'right'});
-    doc.setFont('helvetica','normal'); doc.setFontSize(8); doc.setTextColor(185,170,140);
+    doc.setFont('helvetica','normal'); doc.setFontSize(8); tr.apply(null,GRAY);
     doc.text('No. '+invNum,RX,CY+6,{align:'right'});
     doc.text('Fecha: '+new Date(o.created_at||Date.now()).toLocaleDateString('es'),RX,CY+11,{align:'right'});
 
@@ -3996,8 +3993,10 @@ function buildInvoicePDF(o){
     // W=215.9 M=14 → tabla de M(14) a W-M(201.9) = 187.9mm
     // C0=14 artículo(95) | C1=109 cant.(22) | C2=131 precio(30) | C3=161 subtotal(ends 201.9)
     var TH=7, COLS=[M, M+95, M+117, M+147];
-    fr.apply(null,DARK); doc.rect(M,y,W-M*2,TH+2,'F');
-    doc.setFont('helvetica','bold'); doc.setFontSize(7); tr.apply(null,GOLDF);
+    // Cabecera de tabla sin relleno: solo líneas arriba y abajo
+    dr.apply(null,GOLD); doc.setLineWidth(0.4);
+    doc.line(M,y,W-M,y); doc.line(M,y+TH+2,W-M,y+TH+2);
+    doc.setFont('helvetica','bold'); doc.setFontSize(7); tr.apply(null,DARK);
     doc.text('ARTÍCULO',   COLS[0]+3,    y+TH/2+2);
     doc.text('CANT.',      COLS[1]+11,   y+TH/2+2, {align:'center'});
     doc.text('PRECIO',     COLS[2]+15,   y+TH/2+2, {align:'center'});
@@ -4058,8 +4057,8 @@ function buildInvoicePDF(o){
     if(disc2>0) addTotRow('Descuento:','(-'+fmtMoney(disc2)+')',false,[200,50,50]);
     dr.apply(null,GOLD); doc.line(totX,y,W-M,y); y+=4;
     y=checkY(y,13);
-    fr.apply(null,DARK); doc.roundedRect(totX-4,y-4,W-M-totX+8,12,2,2,'F');
-    doc.setFont('helvetica','bold'); doc.setFontSize(11); tr.apply(null,GOLDF);
+    dr.apply(null,GOLD); doc.setLineWidth(0.5); doc.roundedRect(totX-4,y-4,W-M-totX+8,12,2,2,'S');
+    doc.setFont('helvetica','bold'); doc.setFontSize(11); tr.apply(null,DARK);
     doc.text('TOTAL',totX,y+4);
     doc.text(fmtMoney(o.total||0),W-M-2,y+4,{align:'right'});
     y+=14;

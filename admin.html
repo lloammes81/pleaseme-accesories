@@ -5502,14 +5502,13 @@ window.buildInvoicePDF = function(o){
   // ── Helpers paginación ────────────────────────────────────
   let pageNum=1;
   const drawFooter=()=>{
-    doc.setFillColor(...DARK); doc.rect(0,H-FOOTER_H,W,FOOTER_H,'F');
-    doc.setFillColor(...GOLD); doc.rect(0,H-FOOTER_H,W,0.6,'F');
+    // Pie sin fondo (ahorra tóner): solo una línea dorada fina
+    doc.setDrawColor(...GOLD); doc.setLineWidth(0.3); doc.line(M,H-FOOTER_H,W-M,H-FOOTER_H);
     doc.setFont('helvetica','normal'); doc.setFontSize(7.5);
-    doc.setTextColor(175,160,130);
+    doc.setTextColor(...GRAY);
     doc.text('Gracias por su preferencia — '+(co.name||'Pleaseme'), W/2, H-10, {align:'center'});
-    doc.setFontSize(6.5); doc.setTextColor(100,88,65);
+    doc.setFontSize(6.5); doc.setTextColor(...LGRAY);
     doc.text('Generado el '+new Date().toLocaleDateString('es')+' · '+invNum+'  |  Página '+pageNum, W/2, H-4.5, {align:'center'});
-    doc.setFillColor(...GOLD); doc.rect(0,H-2,W,2,'F');
   };
 
   const newPage=()=>{
@@ -5518,12 +5517,11 @@ window.buildInvoicePDF = function(o){
     pageNum++;
     doc.setFillColor(...WHITE); doc.rect(0,0,W,H,'F');
     // Mini header en páginas siguientes
-    doc.setFillColor(...DARK); doc.rect(0,0,W,10,'F');
-    doc.setFillColor(...GOLD); doc.rect(0,0,W,2,'F');
+    doc.setDrawColor(...GOLD); doc.setLineWidth(0.3); doc.line(M,10,W-M,10);
     doc.setFont('helvetica','bold'); doc.setFontSize(8);
-    doc.setTextColor(...GOLDF);
+    doc.setTextColor(...DARK);
     doc.text((co.name||'Pleaseme')+' — '+invNum, M, 7);
-    doc.setTextColor(160,148,120);
+    doc.setTextColor(...GRAY);
     doc.text('Página '+pageNum, W-M, 7, {align:'right'});
     return 15; // y inicial en nueva página
   };
@@ -5540,16 +5538,14 @@ window.buildInvoicePDF = function(o){
   // ════════════════════════════════════════════════════════
   doc.setFillColor(...WHITE); doc.rect(0,0,W,H,'F');
 
-  // Franja header oscura — solo 36mm
+  // Header claro (sin franja negra → ahorra tóner): fondo blanco + línea dorada fina
   const HDR=36;
-  doc.setFillColor(...DARK); doc.rect(0,0,W,HDR,'F');
-  doc.setFillColor(...GOLD); doc.rect(0,0,W,2.5,'F');       // barra top
-  doc.setFillColor(...GOLD); doc.rect(W-2,0,2,HDR,'F');      // borde derecho
+  doc.setDrawColor(...GOLD); doc.setLineWidth(0.6); doc.line(M,HDR-1,W-M,HDR-1);
 
   // ── Logo en círculo ───────────────────────────────────────
   const CR=13; // radio círculo
   const CX=M+CR+2, CY=HDR/2+1;
-  doc.setFillColor(...GOLD2); doc.circle(CX,CY,CR,'F');       // fondo dorado
+  doc.setDrawColor(...GOLD2); doc.setLineWidth(0.4); doc.circle(CX,CY,CR,'S');   // contorno dorado
 
 const logoSrc=(co._logoB64||co.logoUrl||co.logo_data||co.logo_url||'').trim();
 let logoOk=false;
@@ -5623,10 +5619,10 @@ if(logoSrc){
   // ── Info empresa (junto al logo) ──────────────────────────
   const EX=CX+CR+7;
   doc.setFont('helvetica','bold'); doc.setFontSize(12);
-  doc.setTextColor(...GOLDF);
+  doc.setTextColor(...DARK);
   doc.text(co.name||'Pleaseme', EX, CY-3);
   doc.setFont('helvetica','normal'); doc.setFontSize(7.5);
-  doc.setTextColor(185,170,140);
+  doc.setTextColor(...GRAY);
   let ey=CY+3;
   if(co.email)  { doc.text(co.email, EX, ey); ey+=4.5; }
   if(co.whatsapp){ doc.text('Tel: '+co.whatsapp, EX, ey); }
@@ -5634,10 +5630,10 @@ if(logoSrc){
   // ── FACTURA derecha ───────────────────────────────────────
   const RX=W-M-2;
   doc.setFont('helvetica','bold'); doc.setFontSize(18);
-  doc.setTextColor(...GOLDF);
+  doc.setTextColor(...GOLD);
   doc.text('FACTURA', RX, CY-3, {align:'right'});
   doc.setFont('helvetica','normal'); doc.setFontSize(7.5);
-  doc.setTextColor(185,170,140);
+  doc.setTextColor(...GRAY);
   doc.text('No. '+invNum, RX, CY+4, {align:'right'});
   doc.text('Fecha: '+new Date(o.created_at||Date.now()).toLocaleDateString('es'), RX, CY+9, {align:'right'});
 
@@ -5695,8 +5691,10 @@ if(logoSrc){
   // ════════════════════════════════════════════════════════
   const C={desc:M+3, qty:W-M-72, price:W-M-44, tot:W-M-2};
   const drawTableHeader=(yy)=>{
-    doc.setFillColor(...DARK); doc.rect(M,yy,W-M*2,8,'F');
-    doc.setFont('helvetica','bold'); doc.setFontSize(7.5); doc.setTextColor(...WHITE);
+    // Cabecera de tabla sin relleno: solo líneas arriba y abajo
+    doc.setDrawColor(...GOLD); doc.setLineWidth(0.4);
+    doc.line(M,yy,W-M,yy); doc.line(M,yy+8,W-M,yy+8);
+    doc.setFont('helvetica','bold'); doc.setFontSize(7.5); doc.setTextColor(...DARK);
     doc.text('ARTÍCULO / DESCRIPCIÓN', C.desc, yy+5.5);
     doc.text('CANT.',  C.qty,   yy+5.5, {align:'right'});
     doc.text('PRECIO', C.price, yy+5.5, {align:'right'});
@@ -5765,9 +5763,7 @@ if(logoSrc){
 
   const dTot=(label,val,bold,green,muted)=>{
     if(bold){
-      doc.setFillColor(...DARK);
-      doc.roundedRect(TX-5,y-5,W-TX+5-M+3,rT+3,2,2,'F');
-      doc.setDrawColor(...GOLD); doc.setLineWidth(0.25);
+      doc.setDrawColor(...GOLD); doc.setLineWidth(0.5);
       doc.roundedRect(TX-5,y-5,W-TX+5-M+3,rT+3,2,2,'S');
     } else {
       doc.setFillColor(...BG);
@@ -5775,9 +5771,9 @@ if(logoSrc){
     }
     doc.setFont('helvetica',bold?'bold':'normal');
     doc.setFontSize(bold?10:8.5);
-    doc.setTextColor(...(bold?GOLDF:muted?LGRAY:GRAY));
+    doc.setTextColor(...(bold?DARK:muted?LGRAY:GRAY));
     doc.text(label,TX,y+1);
-    doc.setTextColor(...(bold?GOLDF:green?GREEN:muted?LGRAY:DARK));
+    doc.setTextColor(...(bold?DARK:green?GREEN:muted?LGRAY:DARK));
     doc.text(val,TVX,y+1,{align:'right'});
     y+=rT;
   };
