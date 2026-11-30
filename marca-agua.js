@@ -132,17 +132,14 @@
     }catch(e){ console.warn('[marca de agua] PDF:', e); return false; }
   }
 
-  // Logo en el encabezado: aro dorado con el logo (sin fondo) encima,
-  // más grande que el círculo para que la corona y las letras sobresalgan.
-  // Si el logo sin fondo aún no está listo, se usa el logo recortado dentro del círculo.
+  // Logo en el encabezado: solo el logo, sin su fondo y sin aro.
+  // Si el logo sin fondo aún no está listo, se usa el logo recortado en círculo.
   function pmLogoCirculo(doc, src, cx, cy, r, oro, inicial){
     src = (src || '').trim();
     let ok = false;
     const m = pmMarcaAgua(src);
     if(m && m.logo){
       try{
-        doc.setDrawColor(oro[0], oro[1], oro[2]); doc.setLineWidth(0.6);
-        doc.circle(cx, cy, r, 'S');
         let h = r * 2 * 1.15, w = h / m.logoRatio;
         const wMax = r * 2 * 1.5;
         if(w > wMax){ w = wMax; h = w * m.logoRatio; }
@@ -168,8 +165,6 @@
       doc.setTextColor(oro[0], oro[1], oro[2]);
       doc.text(String(inicial || 'P')[0].toUpperCase(), cx, cy + r * 0.38, { align: 'center' });
     }
-    doc.setDrawColor(oro[0], oro[1], oro[2]); doc.setLineWidth(0.6);
-    doc.circle(cx, cy, r, 'S');
     return ok;
   }
 
