@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <script src="bd-local.js?v=2026-11-18a"></script>
-<script src="marca-agua.js?v=2026-11-30a"></script>
+<script src="marca-agua.js?v=2026-11-30b"></script>
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width,initial-scale=1"/>
   <title>✦ Facturación — Pleaseme</title>
@@ -3907,11 +3907,13 @@ function buildInvoicePDF(o){
     // Encabezado claro (sin franja negra → ahorra tóner): fondo blanco + línea dorada fina
     dr.apply(null,GOLD); doc.setLineWidth(0.6); doc.line(M,HDR-1,W-M,HDR-1);
 
-    // El logo va de fondo como sombra (ver drawFooter → pmDibujarMarcaAgua)
-    var EX=M, CY=HDR/2+1;
-    doc.setFont('helvetica','bold'); doc.setFontSize(13); tr.apply(null,DARK);
+    // Logo en círculo (además va de fondo como sombra, ver drawFooter)
+    var LR=(HDR-10)/2, LCX=M+LR, CY=HDR/2+1;
+    if(typeof pmLogoCirculo==='function') pmLogoCirculo(doc, logoSrc, LCX, CY-1, LR, GOLD, co.name||'P');
+    var EX=LCX+LR+6;
+    doc.setFont('helvetica','bold'); doc.setFontSize(13); tr.apply(null,GOLD);
     doc.text(co.name||'Pleaseme',EX,CY-3);
-    doc.setFont('helvetica','normal'); doc.setFontSize(7.5); tr.apply(null,GRAY);
+    doc.setFont('helvetica','normal'); doc.setFontSize(7.5); doc.setTextColor(140,118,78);
     var ey=CY+4;
     if(co.email){    doc.text(co.email,EX,ey);          ey+=4.5; }
     if(co.whatsapp){ doc.text('Tel: '+co.whatsapp,EX,ey); }

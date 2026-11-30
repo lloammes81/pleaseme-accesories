@@ -94,6 +94,33 @@
     }catch(e){ console.warn('[marca de agua] PDF:', e); return false; }
   }
 
+  // Logo dentro de un círculo (encabezado de la factura), con aro dorado
+  function pmLogoCirculo(doc, src, cx, cy, r, oro, inicial){
+    src = (src || '').trim();
+    let ok = false;
+    if(src.indexOf('data:image/') === 0){
+      const fmt = /^data:image\/png/i.test(src) ? 'PNG' : 'JPEG';
+      try{
+        doc.saveGraphicsState();
+        doc.circle(cx, cy, r, null); doc.clip(); doc.discardPath();
+        doc.addImage(src, fmt, cx - r, cy - r, r * 2, r * 2, 'pm_logo_circulo', 'FAST');
+        doc.restoreGraphicsState();
+        ok = true;
+      }catch(e){
+        try{ doc.restoreGraphicsState(); }catch(_){}
+        console.warn('[logo] PDF:', e);
+      }
+    }
+    if(!ok){
+      doc.setFont('helvetica', 'bold'); doc.setFontSize(r * 1.1);
+      doc.setTextColor(oro[0], oro[1], oro[2]);
+      doc.text(String(inicial || 'P')[0].toUpperCase(), cx, cy + r * 0.38, { align: 'center' });
+    }
+    doc.setDrawColor(oro[0], oro[1], oro[2]); doc.setLineWidth(0.6);
+    doc.circle(cx, cy, r, 'S');
+    return ok;
+  }
+
   // Prepara la marca en cuanto la página tenga los datos de la empresa
   function precargar(){
     try{
@@ -107,4 +134,5 @@
   window.pmMarcaAguaPreparar = pmMarcaAguaPreparar;
   window.pmMarcaAgua = pmMarcaAgua;
   window.pmDibujarMarcaAgua = pmDibujarMarcaAgua;
+  window.pmLogoCirculo = pmLogoCirculo;
 })();
