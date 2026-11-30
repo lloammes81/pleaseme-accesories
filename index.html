@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <script src="bd-local.js?v=2026-11-18a"></script>
-<script src="marca-agua.js?v=2026-11-30f"></script>
+<script src="marca-agua.js?v=2026-11-30g"></script>
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width,initial-scale=1"/>
   <title>✦ Facturación — Pleaseme</title>
@@ -3960,8 +3960,11 @@ function buildInvoicePDF(o){
     var st=o.status||o.invoice_status||'pendiente';
     var stCols={pendiente:[200,150,0],procesando:[60,100,220],enviado:[0,150,200],entregado:[35,145,70],pagado:[35,145,70],cancelado:[200,50,50]};
     var stC=stCols[st]||GRAY;
-    tr.apply(null,stC); doc.setFont('helvetica','bold'); doc.setFontSize(8);
-    doc.text(st.toUpperCase(),mx,y+11);
+    // Estado en negrita dentro de un recuadro fino: se distingue también en blanco y negro
+    doc.setFont('helvetica','bold'); doc.setFontSize(8);
+    var stTxt=st.toUpperCase(), stW=doc.getTextWidth(stTxt);
+    dr.apply(null,stC); doc.setLineWidth(0.35); doc.roundedRect(mx-1.5,y+7.6,stW+3,4.8,1,1,'S');
+    tr.apply(null,stC); doc.text(stTxt,mx,y+11);
     tr.apply(null,GRAY); doc.setFont('helvetica','normal'); doc.setFontSize(7.5);
     var metodos={card:'Tarjeta',paypal:'PayPal',cash:'Efectivo',transfer:'Transferencia',whatsapp:'WhatsApp'};
     if(o.payment_method||o.method)
@@ -4036,10 +4039,10 @@ function buildInvoicePDF(o){
     if(disc2>0) addTotRow('Descuento:','(-'+fmtMoney(disc2)+')',false,[200,50,50]);
     dr.apply(null,GOLD); doc.line(totX,y,W-M,y); y+=4;
     y=checkY(y,13);
-    dr.apply(null,GOLD); doc.setLineWidth(0.5); doc.roundedRect(totX-4,y-4,W-M-totX+8,12,2,2,'S');
+    dr.apply(null,GOLD); doc.setLineWidth(0.5); doc.roundedRect(totX-4,y-4,W-M-totX+4,12,2,2,'S');
     doc.setFont('helvetica','bold'); doc.setFontSize(11); tr.apply(null,DARK);
     doc.text('TOTAL',totX,y+4);
-    doc.text(fmtMoney(o.total||0),W-M-2,y+4,{align:'right'});
+    doc.text(fmtMoney(o.total||0),W-M-3,y+4,{align:'right'});
     y+=14;
     var cbp=(typeof cobroImpresion==='function')?cobroImpresion(o):null;
     if(cbp){

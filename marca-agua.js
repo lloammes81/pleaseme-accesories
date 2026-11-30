@@ -132,7 +132,7 @@
   }
 
   // Logo en el encabezado: solo el logo, sin su fondo y sin aro.
-  // Si el logo sin fondo aún no está listo, se usa el logo recortado en círculo.
+  // Si el logo sin fondo aún no está listo, se pone la inicial (nunca un bloque negro).
   function pmLogoCirculo(doc, src, cx, cy, r, oro, inicial){
     src = (src || '').trim();
     let ok = false;
@@ -146,19 +146,6 @@
         return true;
       }catch(e){ console.warn('[logo] PDF sin fondo:', e); }
     }
-    if(src.indexOf('data:image/') === 0){
-      const fmt = /^data:image\/png/i.test(src) ? 'PNG' : 'JPEG';
-      try{
-        doc.saveGraphicsState();
-        doc.circle(cx, cy, r, null); doc.clip(); doc.discardPath();
-        doc.addImage(src, fmt, cx - r, cy - r, r * 2, r * 2, 'pm_logo_circulo', 'FAST');
-        doc.restoreGraphicsState();
-        ok = true;
-      }catch(e){
-        try{ doc.restoreGraphicsState(); }catch(_){}
-        console.warn('[logo] PDF:', e);
-      }
-    }
     if(!ok){
       doc.setFont('helvetica', 'bold'); doc.setFontSize(r * 1.1);
       doc.setTextColor(oro[0], oro[1], oro[2]);
@@ -167,10 +154,10 @@
     return ok;
   }
 
-  // Texto con sombra negra (copia negra desplazada un poco abajo a la derecha)
+  // Texto con sombra gris oscura (copia desplazada un poco abajo a la derecha)
   function pmTextoSombra(doc, txt, x, y, opts, color, desp){
     desp = desp || 0.35;
-    doc.setTextColor(0, 0, 0);
+    doc.setTextColor(120, 120, 120);
     doc.text(txt, x + desp, y + desp, opts || {});
     doc.setTextColor(color[0], color[1], color[2]);
     doc.text(txt, x, y, opts || {});
