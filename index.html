@@ -2,6 +2,7 @@
 <html lang="es">
 <head>
 <script src="bd-local.js?v=2026-11-18a"></script>
+<script src="marca-agua.js?v=2026-11-30a"></script>
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width,initial-scale=1"/>
   <title>✦ Facturación — Pleaseme</title>
@@ -3658,6 +3659,7 @@ function openPrintWindowHTML(o){
   const co = getCompanyInfo();
   const invNum = o.invoice_num||o.invoiceNum||('F-'+new Date().getFullYear()+'-'+String(o.id||'').slice(-5));
   const logoSrc = (co._logoB64||co.logoB64||co.logo_b64||co.logo||'').trim();
+  const marca = typeof pmMarcaAgua==='function' ? pmMarcaAgua(logoSrc) : null;
   const sub = (o.items||[]).reduce((s,i)=>s+Number(i.price||0)*Number(i.qty||1),0);
   const ship = Number(o.shipping||o.shipping_cost||0);
   const disc = Number(o.discountAmount||o.discountValue||o.discount_amount||0);
@@ -3711,6 +3713,7 @@ function openPrintWindowHTML(o){
     .print-btn{background:linear-gradient(135deg,#b48226,#d4af37);border:none;color:#13100a;padding:10px 22px;font-size:14px;font-weight:700;border-radius:8px;cursor:pointer;margin-right:8px}
     .close-btn{background:#333;border:none;color:#ccc;padding:10px 18px;font-size:14px;border-radius:8px;cursor:pointer}
   </style></head><body>
+  ${marca?`<img src="${marca.data}" alt="" style="position:fixed;left:15%;top:50%;width:70%;transform:translateY(-50%);z-index:-1;pointer-events:none"/>`:''}
   <div class="no-print" style="margin-bottom:16px;display:flex;gap:8px">
     <button class="print-btn" onclick="window.print()">🖨 Imprimir</button>
     <button class="close-btn" onclick="window.close()">✕ Cerrar</button>
@@ -3718,7 +3721,6 @@ function openPrintWindowHTML(o){
   ${st==='cancelado'||st==='anulado'?`<div class="void-banner">⚠ FACTURA ANULADA ${o.void_reason?'— '+o.void_reason:''}</div>`:''}
   <div class="header-bar">
     <div style="display:flex;align-items:center;gap:14px">
-      <div class="logo-circle">${logoSrc?`<img src="${logoSrc}" alt="logo"/>`:(co.name||'P')[0].toUpperCase()}</div>
       <div>
         <div style="font-family:Georgia,serif;font-size:16px;font-weight:700;color:#1a1408">${co.name||'Pleaseme'}</div>
         ${co.email?`<div style="font-size:11px;color:#666;margin-top:2px">${co.email}</div>`:''}
@@ -3873,7 +3875,10 @@ function buildInvoicePDF(o){
     function dr(r,g,b){ doc.setDrawColor(r,g,b); }
     function tr(r,g,b){ doc.setTextColor(r,g,b); }
 
+    var logoSrc = (co._logoB64||co.logoB64||co.logo_b64||co.logo||'').trim();
     function drawFooter(){
+      // Logo de fondo como sombra (marca de agua) en cada página
+      if(typeof pmDibujarMarcaAgua==='function') pmDibujarMarcaAgua(doc, logoSrc, W, H);
       // Pie sin fondo (ahorra tóner): solo una línea dorada fina
       dr.apply(null,GOLD); doc.setLineWidth(0.3); doc.line(M,H-FOOTER_H,W-M,H-FOOTER_H);
       doc.setFont('helvetica','normal'); doc.setFontSize(7.5);
@@ -3902,36 +3907,8 @@ function buildInvoicePDF(o){
     // Encabezado claro (sin franja negra → ahorra tóner): fondo blanco + línea dorada fina
     dr.apply(null,GOLD); doc.setLineWidth(0.6); doc.line(M,HDR-1,W-M,HDR-1);
 
-    // Logo (cuadrado redondeado, solo contorno)
-    var LX=M, LY=4, LS=HDR-8;
-    dr.apply(null,GOLD2); doc.setLineWidth(0.4); doc.roundedRect(LX,LY,LS,LS,3,3,'S');
-
-    // ── Logo en PDF ──
-    var logoSrc = (co._logoB64||co.logoB64||co.logo_b64||co.logo||'').trim();
-    console.log('[PDF] Logo disponible:', logoSrc.length > 50 ? 'SÍ ('+Math.round(logoSrc.length*0.75/1024)+'KB)' : 'NO');
-    var logoLoaded = false;
-    if(logoSrc && logoSrc.length > 100){
-      try{
-        // handleLogoUpload siempre guarda como JPEG
-        var imgFmt = 'JPEG';
-        var prefix = logoSrc.substring(0,40).toLowerCase();
-        if(prefix.indexOf('data:image/png') > -1)  imgFmt = 'PNG';
-        if(prefix.indexOf('data:image/jpeg') > -1 || prefix.indexOf('data:image/jpg') > -1) imgFmt = 'JPEG';
-        console.log('[PDF] Formato imagen:', imgFmt, '| Primeros chars:', logoSrc.substring(0,50));
-        doc.addImage(logoSrc, imgFmt, LX, LY, LS, LS);
-        logoLoaded = true;
-        console.log('[PDF] Logo insertado OK');
-      }catch(logoErr){
-        console.error('[PDF] Error insertando logo:', logoErr.message);
-      }
-    }
-    if(!logoLoaded){
-      // Fallback: inicial de la empresa
-      doc.setFont('helvetica','bold'); doc.setFontSize(15); tr.apply(null,DARK);
-      doc.text((co.name||'P')[0].toUpperCase(), LX+LS/2, LY+LS/2+4, {align:'center'});
-    }
-
-    var EX=LX+LS+6, CY=HDR/2+1;
+    // El logo va de fondo como sombra (ver drawFooter → pmDibujarMarcaAgua)
+    var EX=M, CY=HDR/2+1;
     doc.setFont('helvetica','bold'); doc.setFontSize(13); tr.apply(null,DARK);
     doc.text(co.name||'Pleaseme',EX,CY-3);
     doc.setFont('helvetica','normal'); doc.setFontSize(7.5); tr.apply(null,GRAY);
