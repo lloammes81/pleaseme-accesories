@@ -12,11 +12,11 @@
 //  pmDibujarMarcaAgua(doc, src, W, H) → la dibuja centrada en la página del PDF.
 // ══════════════════════════════════════════════════════════════
 (function(){
-  const LS_KEY = 'pm_marca_agua_v1';
+  const LS_KEY = 'pm_marca_agua_v4';
   const TONO = [70, 58, 35];   // color de la sombra (marrón oscuro)
   const OPACIDAD = 0.10;       // 10% → sombra muy suave
   const MAX_PX = 700;
-  let cache = null;            // {firma, data, ratio}
+  let cache = null;            // {firma, data, ratio, logo, logoRatio}
   const enCurso = {};
 
   const firmaDe = src => src ? src.length + ':' + src.slice(-40) : '';
@@ -37,16 +37,53 @@
     let suma = 0, n = 0;
     [0, (w-1)*4, (h-1)*w*4, ((h-1)*w + w-1)*4].forEach(i => { if(d[i+3] > 128){ suma += lum(i); n++; } });
     const fondoOscuro = n ? (suma/n) < 0.5 : false;
+    // Dos versiones: "sombra" (marca de agua) y "logo" (colores originales, sin fondo)
+    const sombra = ctx.createImageData(w, h), sd = sombra.data;
+    const logo = ctx.createImageData(w, h), ld = logo.data;
+    let x0 = w, y0 = h, x1 = -1, y1 = -1;
     for(let i = 0; i < d.length; i += 4){
       const L = lum(i);
       let tinta = fondoOscuro ? L : 1 - L;
       tinta = tinta < 0.12 ? 0 : (tinta - 0.12) / 0.88;   // limpia ruido del fondo
-      const a = tinta * (d[i+3] / 255) * OPACIDAD;
-      d[i] = TONO[0]; d[i+1] = TONO[1]; d[i+2] = TONO[2];
-      d[i+3] = Math.round(a * 255);
+      tinta *= d[i+3] / 255;
+      sd[i] = TONO[0]; sd[i+1] = TONO[1]; sd[i+2] = TONO[2];
+      sd[i+3] = Math.round(tinta * OPACIDAD * 255);
+      // Logo sin fondo: mismo color, con el borde suavizado (se aclara el tono oscuro del antialias)
+      const fuerza = Math.min(1, tinta * 3);
+      const aclarar = fondoOscuro && L > 0.02 ? Math.min(3, 0.55 / L) : 1;
+      ld[i]   = Math.min(255, d[i]   * Math.max(1, aclarar * (1 - fuerza) + fuerza));
+      ld[i+1] = Math.min(255, d[i+1] * Math.max(1, aclarar * (1 - fuerza) + fuerza));
+      ld[i+2] = Math.min(255, d[i+2] * Math.max(1, aclarar * (1 - fuerza) + fuerza));
+      ld[i+3] = Math.round(fuerza * 255);
+      if(fuerza > 0.25){
+        const p = i / 4, x = p % w, y = (p - x) / w;
+        if(x < x0) x0 = x; if(x > x1) x1 = x; if(y < y0) y0 = y; if(y > y1) y1 = y;
+      }
     }
-    ctx.putImageData(im, 0, 0);
-    return { data: cv.toDataURL('image/png'), ratio: h / w };
+    ctx.putImageData(sombra, 0, 0);
+    const res = { data: cv.toDataURL('image/png'), ratio: h / w };
+    if(x1 >= x0 && y1 >= y0){
+      // Recorta el logo a su contenido real
+      ctx.putImageData(logo, 0, 0);
+      const cw = x1 - x0 + 1, ch = y1 - y0 + 1;
+      const cv2 = document.createElement('canvas');
+      cv2.width = cw; cv2.height = ch;
+      cv2.getContext('2d').drawImage(cv, x0, y0, cw, ch, 0, 0, cw, ch);
+      // Sombra negra suave detrás del logo (abajo a la derecha)
+      const pad = Math.round(Math.max(cw, ch) * 0.03) + 3;
+      const cv3 = document.createElement('canvas');
+      cv3.width = cw + pad * 2; cv3.height = ch + pad * 2;
+      const c3 = cv3.getContext('2d');
+      c3.shadowColor = 'rgba(0,0,0,0.6)';
+      c3.shadowBlur = pad * 0.8;
+      c3.shadowOffsetX = pad * 0.5; c3.shadowOffsetY = pad * 0.5;
+      c3.drawImage(cv2, pad, pad);
+      c3.shadowColor = 'transparent'; c3.shadowBlur = 0; c3.shadowOffsetX = 0; c3.shadowOffsetY = 0;
+      c3.drawImage(cv2, pad, pad);
+      res.logo = cv3.toDataURL('image/png');
+      res.logoRatio = cv3.height / cv3.width;
+    }
+    return res;
   }
 
   function pmMarcaAguaPreparar(src){
@@ -61,7 +98,7 @@
       img.onload = () => {
         try{
           const r = convertir(img);
-          cache = { firma, data: r.data, ratio: r.ratio };
+          cache = { firma, data: r.data, ratio: r.ratio, logo: r.logo || '', logoRatio: r.logoRatio || 1 };
           try{ localStorage.setItem(LS_KEY, JSON.stringify(cache)); }catch(e){}
           resolve(cache);
         }catch(e){ console.warn('[marca de agua]', e); resolve(null); }
@@ -94,6 +131,38 @@
     }catch(e){ console.warn('[marca de agua] PDF:', e); return false; }
   }
 
+  // Logo en el encabezado: solo el logo, sin su fondo y sin aro.
+  // Si el logo sin fondo aún no está listo, se pone la inicial (nunca un bloque negro).
+  function pmLogoCirculo(doc, src, cx, cy, r, oro, inicial){
+    src = (src || '').trim();
+    let ok = false;
+    const m = pmMarcaAgua(src);
+    if(m && m.logo){
+      try{
+        let h = r * 2 * 1.15, w = h / m.logoRatio;
+        const wMax = r * 2 * 1.5;
+        if(w > wMax){ w = wMax; h = w * m.logoRatio; }
+        doc.addImage(m.logo, 'PNG', cx - w / 2, cy - h / 2, w, h, 'pm_logo_sin_fondo', 'FAST');
+        return true;
+      }catch(e){ console.warn('[logo] PDF sin fondo:', e); }
+    }
+    if(!ok){
+      doc.setFont('helvetica', 'bold'); doc.setFontSize(r * 1.1);
+      doc.setTextColor(oro[0], oro[1], oro[2]);
+      doc.text(String(inicial || 'P')[0].toUpperCase(), cx, cy + r * 0.38, { align: 'center' });
+    }
+    return ok;
+  }
+
+  // Texto con sombra gris oscura (copia desplazada un poco abajo a la derecha)
+  function pmTextoSombra(doc, txt, x, y, opts, color, desp){
+    desp = desp || 0.35;
+    doc.setTextColor(120, 120, 120);
+    doc.text(txt, x + desp, y + desp, opts || {});
+    doc.setTextColor(color[0], color[1], color[2]);
+    doc.text(txt, x, y, opts || {});
+  }
+
   // Prepara la marca en cuanto la página tenga los datos de la empresa
   function precargar(){
     try{
@@ -107,4 +176,6 @@
   window.pmMarcaAguaPreparar = pmMarcaAguaPreparar;
   window.pmMarcaAgua = pmMarcaAgua;
   window.pmDibujarMarcaAgua = pmDibujarMarcaAgua;
+  window.pmLogoCirculo = pmLogoCirculo;
+  window.pmTextoSombra = pmTextoSombra;
 })();
