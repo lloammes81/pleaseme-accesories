@@ -3876,6 +3876,8 @@ function buildInvoicePDF(o){
 
     var logoSrc = (co._logoB64||co.logoB64||co.logo_b64||co.logo||'').trim();
     function drawFooter(){
+      // Logo de fondo como sombra (marca de agua) en cada página
+      if(typeof pmDibujarMarcaAgua==='function') pmDibujarMarcaAgua(doc, logoSrc, W, H);
       // Pie sin fondo (ahorra tóner): solo una línea fina
       dr.apply(null,GOLD); doc.setLineWidth(0.3); doc.line(M,H-FOOTER_H,W-M,H-FOOTER_H);
       doc.setFont('helvetica','normal'); doc.setFontSize(7.5);
@@ -3907,13 +3909,12 @@ function buildInvoicePDF(o){
     // Logo dorado (sin su fondo) en el encabezado; el resto de la factura va en negro
     var LR=(HDR-10)/2, LCX=M+LR, CY=HDR/2+1;
     if(typeof pmLogoCirculo==='function') pmLogoCirculo(doc, logoSrc, LCX, CY-1, LR, LOGO_GOLD, co.name||'P');
-    var EX=LCX+LR+6;
-    doc.setFont('helvetica','bold'); doc.setFontSize(13); tr.apply(null,GOLD);
-    tr.apply(null,DARK); doc.text(co.name||'Pleaseme',EX,CY-3);
-    doc.setFont('helvetica','normal'); doc.setFontSize(7.5); tr.apply(null,GRAY);
-    var ey=CY+4;
-    if(co.email){    doc.text(co.email,EX,ey);          ey+=4.5; }
-    if(co.whatsapp){ doc.text('Tel: '+co.whatsapp,EX,ey); }
+    // Datos de contacto junto al logo, centrados a la altura del logo (sin repetir el nombre)
+    var EX=LCX+LR+8;
+    doc.setFont('helvetica','normal'); doc.setFontSize(8.5); tr.apply(null,GRAY);
+    var contacto=[co.email, co.whatsapp?'Tel: '+co.whatsapp:''].filter(Boolean);
+    var ey=CY-1+1.5-(contacto.length-1)*2.5;
+    contacto.forEach(function(t){ doc.text(t,EX,ey); ey+=5; });
 
     var RX=W-M-2;
     doc.setFont('helvetica','bold'); doc.setFontSize(20); tr.apply(null,GOLD);
@@ -4034,7 +4035,7 @@ function buildInvoicePDF(o){
     }
     if(ship2>0) addTotRow('Envío:',fmtMoney(ship2));
     if(disc2>0) addTotRow('Descuento:','(-'+fmtMoney(disc2)+')',false,[200,50,50]);
-    dr.apply(null,GOLD); doc.line(totX,y,W-M,y); y+=4;
+    y+=4;
     y=checkY(y,13);
     dr.apply(null,GOLD); doc.setLineWidth(0.5); doc.roundedRect(totX-4,y-4,W-M-totX+4,12,2,2,'S');
     doc.setFont('helvetica','bold'); doc.setFontSize(11); tr.apply(null,DARK);

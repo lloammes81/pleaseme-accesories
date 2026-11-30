@@ -5505,6 +5505,8 @@ window.buildInvoicePDF = function(o){
   let pageNum=1;
   const logoSrc=(co._logoB64||co.logoUrl||co.logo_data||co.logo_url||co.logoB64||co.logo_b64||co.logo||'').trim();
   const drawFooter=()=>{
+    // Logo de fondo como sombra (marca de agua) en cada página
+    if(typeof pmDibujarMarcaAgua==='function') pmDibujarMarcaAgua(doc, logoSrc, W, H);
     // Pie sin fondo (ahorra tóner): solo una línea fina
     doc.setDrawColor(...GOLD); doc.setLineWidth(0.3); doc.line(M,H-FOOTER_H,W-M,H-FOOTER_H);
     doc.setFont('helvetica','normal'); doc.setFontSize(7.5);
@@ -5550,15 +5552,13 @@ window.buildInvoicePDF = function(o){
   if(typeof pmLogoCirculo==='function') pmLogoCirculo(doc, logoSrc, CX, CY, CR, LOGO_GOLD, co.name||'P');
 
   // ── Info empresa (junto al logo) ──────────────────────────
-  const EX=CX+CR+7;
-  doc.setFont('helvetica','bold'); doc.setFontSize(12);
-  doc.setTextColor(...GOLD);
-  doc.setTextColor(...DARK); doc.text(co.name||'Pleaseme', EX, CY-3);
-  doc.setFont('helvetica','normal'); doc.setFontSize(7.5);
+  // Datos de contacto junto al logo, centrados a la altura del logo (sin repetir el nombre)
+  const EX=CX+CR+8;
+  doc.setFont('helvetica','normal'); doc.setFontSize(8.5);
   doc.setTextColor(...GRAY);
-  let ey=CY+3;
-  if(co.email)  { doc.text(co.email, EX, ey); ey+=4.5; }
-  if(co.whatsapp){ doc.text('Tel: '+co.whatsapp, EX, ey); }
+  const contacto=[co.email, co.whatsapp?'Tel: '+co.whatsapp:''].filter(Boolean);
+  let ey=CY+1.5-(contacto.length-1)*2.5;
+  contacto.forEach(t=>{ doc.text(t, EX, ey); ey+=5; });
 
   // ── FACTURA derecha ───────────────────────────────────────
   const RX=W-M-2;
