@@ -12,7 +12,7 @@
 //  pmDibujarMarcaAgua(doc, src, W, H) → la dibuja centrada en la página del PDF.
 // ══════════════════════════════════════════════════════════════
 (function(){
-  const LS_KEY = 'pm_marca_agua_v2';
+  const LS_KEY = 'pm_marca_agua_v3';
   const TONO = [70, 58, 35];   // color de la sombra (marrón oscuro)
   const OPACIDAD = 0.10;       // 10% → sombra muy suave
   const MAX_PX = 700;
@@ -49,7 +49,7 @@
       sd[i] = TONO[0]; sd[i+1] = TONO[1]; sd[i+2] = TONO[2];
       sd[i+3] = Math.round(tinta * OPACIDAD * 255);
       // Logo sin fondo: mismo color, con el borde suavizado (se aclara el tono oscuro del antialias)
-      const fuerza = Math.min(1, tinta * 1.6);
+      const fuerza = Math.min(1, tinta * 3);
       const aclarar = fondoOscuro && L > 0.02 ? Math.min(3, 0.55 / L) : 1;
       ld[i]   = Math.min(255, d[i]   * Math.max(1, aclarar * (1 - fuerza) + fuerza));
       ld[i+1] = Math.min(255, d[i+1] * Math.max(1, aclarar * (1 - fuerza) + fuerza));
@@ -69,8 +69,20 @@
       const cv2 = document.createElement('canvas');
       cv2.width = cw; cv2.height = ch;
       cv2.getContext('2d').drawImage(cv, x0, y0, cw, ch, 0, 0, cw, ch);
-      res.logo = cv2.toDataURL('image/png');
-      res.logoRatio = ch / cw;
+      // Halo blanco alrededor del logo: tapa el aro donde pasa por detrás de las letras
+      const pad = Math.round(Math.max(cw, ch) * 0.02) + 2;
+      const cv3 = document.createElement('canvas');
+      cv3.width = cw + pad * 2; cv3.height = ch + pad * 2;
+      const c3 = cv3.getContext('2d');
+      c3.shadowColor = '#fff'; c3.shadowBlur = pad;
+      for(let k = 0; k < 6; k++) c3.drawImage(cv2, pad, pad);
+      c3.shadowColor = 'transparent'; c3.shadowBlur = 0;
+      c3.globalCompositeOperation = 'source-atop';
+      c3.fillStyle = '#fff'; c3.fillRect(0, 0, cv3.width, cv3.height);
+      c3.globalCompositeOperation = 'source-over';
+      c3.drawImage(cv2, pad, pad);
+      res.logo = cv3.toDataURL('image/png');
+      res.logoRatio = cv3.height / cv3.width;
     }
     return res;
   }
