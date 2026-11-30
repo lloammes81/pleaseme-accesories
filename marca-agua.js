@@ -12,7 +12,7 @@
 //  pmDibujarMarcaAgua(doc, src, W, H) → la dibuja centrada en la página del PDF.
 // ══════════════════════════════════════════════════════════════
 (function(){
-  const LS_KEY = 'pm_marca_agua_v3';
+  const LS_KEY = 'pm_marca_agua_v4';
   const TONO = [70, 58, 35];   // color de la sombra (marrón oscuro)
   const OPACIDAD = 0.10;       // 10% → sombra muy suave
   const MAX_PX = 700;
@@ -69,17 +69,16 @@
       const cv2 = document.createElement('canvas');
       cv2.width = cw; cv2.height = ch;
       cv2.getContext('2d').drawImage(cv, x0, y0, cw, ch, 0, 0, cw, ch);
-      // Halo blanco alrededor del logo: tapa el aro donde pasa por detrás de las letras
-      const pad = Math.round(Math.max(cw, ch) * 0.02) + 2;
+      // Sombra negra suave detrás del logo (abajo a la derecha)
+      const pad = Math.round(Math.max(cw, ch) * 0.03) + 3;
       const cv3 = document.createElement('canvas');
       cv3.width = cw + pad * 2; cv3.height = ch + pad * 2;
       const c3 = cv3.getContext('2d');
-      c3.shadowColor = '#fff'; c3.shadowBlur = pad;
-      for(let k = 0; k < 6; k++) c3.drawImage(cv2, pad, pad);
-      c3.shadowColor = 'transparent'; c3.shadowBlur = 0;
-      c3.globalCompositeOperation = 'source-atop';
-      c3.fillStyle = '#fff'; c3.fillRect(0, 0, cv3.width, cv3.height);
-      c3.globalCompositeOperation = 'source-over';
+      c3.shadowColor = 'rgba(0,0,0,0.6)';
+      c3.shadowBlur = pad * 0.8;
+      c3.shadowOffsetX = pad * 0.5; c3.shadowOffsetY = pad * 0.5;
+      c3.drawImage(cv2, pad, pad);
+      c3.shadowColor = 'transparent'; c3.shadowBlur = 0; c3.shadowOffsetX = 0; c3.shadowOffsetY = 0;
       c3.drawImage(cv2, pad, pad);
       res.logo = cv3.toDataURL('image/png');
       res.logoRatio = cv3.height / cv3.width;
@@ -168,6 +167,15 @@
     return ok;
   }
 
+  // Texto con sombra negra (copia negra desplazada un poco abajo a la derecha)
+  function pmTextoSombra(doc, txt, x, y, opts, color, desp){
+    desp = desp || 0.35;
+    doc.setTextColor(0, 0, 0);
+    doc.text(txt, x + desp, y + desp, opts || {});
+    doc.setTextColor(color[0], color[1], color[2]);
+    doc.text(txt, x, y, opts || {});
+  }
+
   // Prepara la marca en cuanto la página tenga los datos de la empresa
   function precargar(){
     try{
@@ -182,4 +190,5 @@
   window.pmMarcaAgua = pmMarcaAgua;
   window.pmDibujarMarcaAgua = pmDibujarMarcaAgua;
   window.pmLogoCirculo = pmLogoCirculo;
+  window.pmTextoSombra = pmTextoSombra;
 })();
