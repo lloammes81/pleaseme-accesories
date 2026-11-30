@@ -3861,9 +3861,9 @@ function buildInvoicePDF(o){
     var doc = new window.jspdf.jsPDF({unit:'mm',format:'letter',orientation:'portrait'});
     var co  = getCompanyInfo();
     var W=215.9, H=279.4, M=14, FOOTER_H=16, PAGE_BOTTOM=H-FOOTER_H-4;
-    var GOLD=[175,128,38], GOLD2=[208,162,58], GOLDF=[235,200,115];
+    var GOLD=[135,95,20], GOLD2=[160,118,35], GOLDF=[235,200,115];
     var DARK=[18,14,6], WHITE=[255,255,255];
-    var GRAY=[110,110,110], LGRAY=[170,170,170];
+    var GRAY=[80,80,80], LGRAY=[130,130,130];
     var LINE=[220,212,195], BG=[249,246,240];
     var cur=o.currency||'USD';
     var sym={USD:'$',MXN:'$',DOP:'RD$',COP:'$',EUR:'€'}[cur]||'$';
@@ -3913,7 +3913,7 @@ function buildInvoicePDF(o){
     var EX=LCX+LR+6;
     doc.setFont('helvetica','bold'); doc.setFontSize(13); tr.apply(null,GOLD);
     if(typeof pmTextoSombra==='function') pmTextoSombra(doc, co.name||'Pleaseme', EX, CY-3, {}, GOLD); else doc.text(co.name||'Pleaseme',EX,CY-3);
-    doc.setFont('helvetica','normal'); doc.setFontSize(7.5); doc.setTextColor(140,118,78);
+    doc.setFont('helvetica','normal'); doc.setFontSize(7.5); doc.setTextColor(100,82,50);
     var ey=CY+4;
     if(co.email){    doc.text(co.email,EX,ey);          ey+=4.5; }
     if(co.whatsapp){ doc.text('Tel: '+co.whatsapp,EX,ey); }

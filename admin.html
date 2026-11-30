@@ -5489,9 +5489,9 @@ window.buildInvoicePDF = function(o){
   const PAGE_BOTTOM = H - FOOTER_H;
 
   // ── Paleta ────────────────────────────────────────────────
-  const GOLD=[175,128,38], GOLD2=[208,162,58], GOLDF=[235,200,115];
+  const GOLD=[135,95,20], GOLD2=[160,118,35], GOLDF=[235,200,115];
   const DARK=[18,14,6];
-  const GRAY=[108,108,108], LGRAY=[170,170,170];
+  const GRAY=[80,80,80], LGRAY=[130,130,130];
   const LINE=[215,210,198], BG=[249,246,240];
   const WHITE=[255,255,255], GREEN=[35,145,70];
 
@@ -5556,7 +5556,7 @@ window.buildInvoicePDF = function(o){
   doc.setTextColor(...GOLD);
   if(typeof pmTextoSombra==='function') pmTextoSombra(doc, co.name||'Pleaseme', EX, CY-3, {}, GOLD); else doc.text(co.name||'Pleaseme', EX, CY-3);
   doc.setFont('helvetica','normal'); doc.setFontSize(7.5);
-  doc.setTextColor(140,118,78);
+  doc.setTextColor(100,82,50);
   let ey=CY+3;
   if(co.email)  { doc.text(co.email, EX, ey); ey+=4.5; }
   if(co.whatsapp){ doc.text('Tel: '+co.whatsapp, EX, ey); }
