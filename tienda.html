@@ -282,7 +282,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--ln);margin-top:40p
   .um-primary:hover{background:rgba(212,175,55,.2)}
 </style><body>
 <!-- ANNOUNCE -->
-<div class="ann"><span id="annTxt">&#10022; FREE SHIPPING OVER $100 &nbsp;|&nbsp; Oro Laminado &middot; Water Resistant &middot; Tarnish Free &nbsp;|&nbsp; Card · PayPal · WhatsApp</span><button onclick="this.closest('.ann').style.display='none'">&#10005;</button></div>
+<div class="ann"><span id="annTxt">&#10022; ENVÍO GRATIS SOBRE $100 &nbsp;|&nbsp; Oro Laminado &middot; Resistente al Agua &middot; Sin Manchas &nbsp;|&nbsp; Tarjeta · PayPal · WhatsApp</span><button onclick="this.closest('.ann').style.display='none'">&#10005;</button></div>
 
 <!-- HEADER -->
 <header class="z1">
@@ -293,9 +293,9 @@ footer{position:relative;z-index:1;border-top:1px solid var(--ln);margin-top:40p
   </div>
 
   <nav class="mnav">
-    <div class="ni"><button class="nb act" onclick="show('home')" id="nav-home">Home</button></div>
+    <div class="ni"><button class="nb act" onclick="show('home')" id="nav-home">Inicio</button></div>
     <div class="ni">
-      <button class="nb" id="nav-shop">Shop <span class="narr">&#9662;</span></button>
+      <button class="nb" id="nav-shop">Tienda <span class="narr">&#9662;</span></button>
       <div class="dd wide">
         <div class="ddh">Colecciones</div>
         <div class="ddg">
@@ -312,27 +312,27 @@ footer{position:relative;z-index:1;border-top:1px solid var(--ln);margin-top:40p
       </div>
     </div>
     <div class="ni">
-      <button class="nb" id="nav-build">Build Your Own <span class="narr">&#9662;</span></button>
+      <button class="nb" id="nav-build">Crea el Tuyo <span class="narr">&#9662;</span></button>
       <div class="dd">
-        <div class="ddh">Create Your Piece</div>
-        <div class="ddi" onclick="show('byo')"><span class="ddi-i">&#128253;</span><div>Custom Necklace</div></div>
-        <div class="ddi" onclick="show('byo')"><span class="ddi-i">&#128141;</span><div>Custom Ring</div></div>
-        <div class="ddi" onclick="show('byo')"><span class="ddi-i">&#127904;</span><div>Custom Bracelet</div></div>
+        <div class="ddh">Crea Tu Pieza</div>
+        <div class="ddi" onclick="show('byo')"><span class="ddi-i">&#128253;</span><div>Collar Personalizado</div></div>
+        <div class="ddi" onclick="show('byo')"><span class="ddi-i">&#128141;</span><div>Anillo Personalizado</div></div>
+        <div class="ddi" onclick="show('byo')"><span class="ddi-i">&#127904;</span><div>Pulsera Personalizada</div></div>
       </div>
     </div>
-    <div class="ni"><button class="nb" onclick="show('pers')" id="nav-pers">Trending</button></div>
-    <div class="ni"><button class="nb" onclick="show('new')" id="nav-new">New Arrivals</button></div>
-    <div class="ni"><button class="nb" onclick="show('contact')" id="nav-contact">Contact Us</button></div>
+    <div class="ni"><button class="nb" onclick="show('pers')" id="nav-pers">Personalizado</button></div>
+    <div class="ni"><button class="nb" onclick="show('new')" id="nav-new">Nuevos Ingresos</button></div>
+    <div class="ni"><button class="nb" onclick="show('contact')" id="nav-contact">Contáctanos</button></div>
   </nav>
 
   <div class="hact">
-        <button class="hib" id="langToggle" aria-label="Language">🌐</button>
+        <button class="hib" id="langToggle" onclick="toggleLang()" title="Español / English" aria-label="Idioma / Language">🌐</button>
 
     <div class="sbar">
       <svg width="13" height="13" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-      <input id="si" placeholder="Search jewellery..." oninput="searchShop()"/>
+      <input id="si" placeholder="Buscar joyería..." oninput="searchShop()"/>
     </div>
-    <button class="hib" title="Wishlist" onclick="toast('Sign in to view wishlist','ok')">
+    <button class="hib" title="Favoritos" onclick="toast(currentLang==='es'?'Inicia sesión para ver tus favoritos':'Sign in to view your wishlist','ok')">
       <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
     </button>
     <button class="hib" id="cartBtn" style="position:relative">
@@ -341,13 +341,12 @@ footer{position:relative;z-index:1;border-top:1px solid var(--ln);margin-top:40p
     </button>
     <!-- USER MENU -->
     <div style="position:relative;z-index:10001;">
-      <button class="hib" id="userMenuBtn" onclick="toggleUserMenu()" title="Mi cuenta" style="position:relative">
+      <button class="hib" id="userMenuBtn" onclick="toggleUserMenu()" title="Mi cuenta" aria-label="Mi cuenta" style="position:relative">
         <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
         <span id="userDot" style="display:none;position:absolute;top:2px;right:2px;width:7px;height:7px;border-radius:50%;background:#2fe3b5;border:1.5px solid #050505"></span>
       </button>
     </div>
-    <button class="shopnow" id="btnShopNow" onclick="show('shop')">Shop Now</button>
-    <button class="hib" id="langBtn" onclick="toggleLang()" title="Español / English" style="font-size:11px;font-weight:700;letter-spacing:1px;width:42px">EN</button>
+    <button class="shopnow" id="btnShopNow" onclick="show('shop')">Comprar</button>
     <button class="mobb" onclick="openMob()">&#9776;</button>
   </div>
 </div>
@@ -375,9 +374,9 @@ footer{position:relative;z-index:1;border-top:1px solid var(--ln);margin-top:40p
     </div>
     <div class="mni" onclick="this.nextElementSibling.classList.toggle('open')"><span id="mnav-byo">Crea el Tuyo</span><span>&#9662;</span></div>
     <div class="mnsub">
-      <div class="mnsi" onclick="show('byo');closeMob()">Custom Necklace</div>
-      <div class="mnsi" onclick="show('byo');closeMob()">Custom Ring</div>
-      <div class="mnsi" onclick="show('byo');closeMob()">Custom Bracelet</div>
+      <div class="mnsi" onclick="show('byo');closeMob()">Collar Personalizado</div>
+      <div class="mnsi" onclick="show('byo');closeMob()">Anillo Personalizado</div>
+      <div class="mnsi" onclick="show('byo');closeMob()">Pulsera Personalizada</div>
     </div>
     <div class="mni" onclick="show('pers');closeMob()"><span id="mnav-pers">Personalizado</span></div>
     <div class="mni" onclick="show('new');closeMob()"><span id="mnav-new">Nuevos Ingresos</span></div>
@@ -401,12 +400,12 @@ footer{position:relative;z-index:1;border-top:1px solid var(--ln);margin-top:40p
         <div class="trust">
           <span class="tpill" id="trustGold">&#10022; Oro Laminado</span>
           <span class="tpill" id="trustShip">&#127757; Envío Mundial</span>
-          <span class="tpill">&#128179; Card &middot; PayPal &middot; WhatsApp</span>
+          <span class="tpill">&#128179; Tarjeta &middot; PayPal &middot; WhatsApp</span>
           <span class="tpill" id="trustRet">&#128260; Devoluciones 30 días</span>
         </div>
       </div>
     </div>
-    <div class="scue"><span class="sarr">&#8595;</span><span>Scroll</span></div>
+    <div class="scue"><span class="sarr">&#8595;</span><span>Desliza</span></div>
   </div>
 
   <div class="wrap z1">
@@ -421,7 +420,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--ln);margin-top:40p
   <div class="wrap z1 sec">
     <div class="sech">
       <div><div class="secy" id="homeEye">Nuestros Favoritos</div><div class="sect" id="homeTitle">Los Más Vendidos</div></div>
-      <button class="viewall" onclick="show('shop')">View All &rarr;</button>
+      <button class="viewall" onclick="show('shop')" id="viewAllBtn">Ver Todo &rarr;</button>
     </div>
     <div class="pgrid" id="homeGrid"></div>
   </div>
@@ -437,9 +436,9 @@ footer{position:relative;z-index:1;border-top:1px solid var(--ln);margin-top:40p
       <button class="viewall" onclick="show('pers')" id="persHomeBtn">Explorar &rarr;</button>
     </div>
     <div class="pcards">
-      <div class="pers" onclick="show('pers')"><img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=700&q=80" alt=""/><div class="persov"></div><div class="persc"><div class="perscat">Trending</div><div class="persn">Name Necklaces</div><div class="perslnk">Shop now &rarr;</div></div></div>
-      <div class="pers" onclick="show('pers')"><img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=700&q=80" alt=""/><div class="persov"></div><div class="persc"><div class="perscat" id="pc2cat">Grabado</div><div class="persn" id="pc2n">Anillos con Inicial</div><div class="perslnk">Shop now &rarr;</div></div></div>
-      <div class="pers" onclick="show('pers')"><img src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=700&q=80" alt=""/><div class="persov"></div><div class="persc"><div class="perscat">Birthstone</div><div class="persn">Birthstone Sets</div><div class="perslnk">Shop now &rarr;</div></div></div>
+      <div class="pers" onclick="show('pers')"><img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=700&q=80" alt=""/><div class="persov"></div><div class="persc"><div class="perscat">Personalizado</div><div class="persn">Collares con Nombre</div><div class="perslnk">Comprar &rarr;</div></div></div>
+      <div class="pers" onclick="show('pers')"><img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=700&q=80" alt=""/><div class="persov"></div><div class="persc"><div class="perscat" id="pc2cat">Grabado</div><div class="persn" id="pc2n">Anillos con Inicial</div><div class="perslnk">Comprar &rarr;</div></div></div>
+      <div class="pers" onclick="show('pers')"><img src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=700&q=80" alt=""/><div class="persov"></div><div class="persc"><div class="perscat">Piedra de Nacimiento</div><div class="persn">Sets con Piedra de Nacimiento</div><div class="perslnk">Comprar &rarr;</div></div></div>
     </div>
   </div>
 </section>
@@ -470,7 +469,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--ln);margin-top:40p
         </div>
       </div>
       <div style="display:flex;flex-direction:column;gap:14px">
-        <div class="byoimg"><img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=700&q=80" alt="Custom jewellery"/></div>
+        <div class="byoimg"><img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=700&q=80" alt="Joyería personalizada"/></div>
         <button class="hbtn p" style="width:100%;justify-content:center" onclick="toast(currentLang==='es'?'¡Próximamente! Contáctanos por WhatsApp.':`Custom builder coming soon! Contact us via WhatsApp.`,'twrn')" id="byoBtn1">&#10022; Empezar a Crear</button>
         <button style="width:100%;padding:12px;border-radius:10px;background:#25d366;color:#fff;border:none;font-size:12px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;font-family:var(--fb)" onclick="openWA(currentLang==='es'?'¡Hola! Quiero crear una pieza de joyería a medida.':`Hello! I want to build a custom piece of jewellery.`)" id="byoBtn2">&#128172; Pedir por WhatsApp</button>
       </div>
@@ -484,9 +483,9 @@ footer{position:relative;z-index:1;border-top:1px solid var(--ln);margin-top:40p
     <div class="sech"><div><div class="secy" id="persEye">Hecho Solo Para Ti</div><div class="sect" id="persTitle">Joyería en Tendencia</div></div></div>
     <div style="font-size:14px;font-weight:300;color:var(--mu);line-height:1.8;max-width:600px;margin-bottom:28px" id="persSub">Todas nuestras piezas son de Oro Laminado, resistentes al agua y sin manchas. El regalo perfecto para ti o alguien especial.</div>
     <div class="pcards" style="margin-bottom:28px">
-      <div class="pers"><img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=700&q=80" alt=""/><div class="persov"></div><div class="persc"><div class="perscat" id="pc2cat">Grabado</div><div class="persn" id="pc2n">Anillos con Inicial</div><div class="perslnk" style="opacity:1;transform:none">From $38 &rarr;</div></div></div>
-      <div class="pers"><img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=700&q=80" alt=""/><div class="persov"></div><div class="persc"><div class="perscat" id="pc1cat">Personalizado</div><div class="persn" id="pc1n">Collares con Nombre y Letra</div><div class="perslnk" style="opacity:1;transform:none">From $45 &rarr;</div></div></div>
-      <div class="pers"><img src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=700&q=80" alt=""/><div class="persov"></div><div class="persc"><div class="perscat" id="pc3cat">Piedra de Nacimiento</div><div class="persn" id="pc3n">Joyería de Piedra</div><div class="perslnk" style="opacity:1;transform:none">From $55 &rarr;</div></div></div>
+      <div class="pers"><img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=700&q=80" alt=""/><div class="persov"></div><div class="persc"><div class="perscat" id="pc2cat">Grabado</div><div class="persn" id="pc2n">Anillos con Inicial</div><div class="perslnk" style="opacity:1;transform:none">Desde $38 &rarr;</div></div></div>
+      <div class="pers"><img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=700&q=80" alt=""/><div class="persov"></div><div class="persc"><div class="perscat" id="pc1cat">Personalizado</div><div class="persn" id="pc1n">Collares con Nombre y Letra</div><div class="perslnk" style="opacity:1;transform:none">Desde $45 &rarr;</div></div></div>
+      <div class="pers"><img src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=700&q=80" alt=""/><div class="persov"></div><div class="persc"><div class="perscat" id="pc3cat">Piedra de Nacimiento</div><div class="persn" id="pc3n">Joyería de Piedra</div><div class="perslnk" style="opacity:1;transform:none">Desde $55 &rarr;</div></div></div>
     </div>
     <div style="text-align:center">
       <div style="font-size:14px;font-weight:300;color:var(--mu);margin-bottom:16px" id="persOrderTxt">Ordena tu pieza personalizada por WhatsApp con tus especificaciones.</div>
@@ -532,14 +531,14 @@ footer{position:relative;z-index:1;border-top:1px solid var(--ln);margin-top:40p
 <div class="fgl"></div>
 <div class="wrap">
   <div class="fg">
-    <div class="fb-brand"><div class="logog" style="width:36px;height:36px;font-size:17px">P</div><div class="bname" style="margin:10px 0 4px">Pleaseme</div><p id="footerDesc">Joyería de Oro Laminado premium. Resistente al agua, sin manchas. Diseñada para quienes saben lo que valen.</p><div class="fpay"><span class="fpb">&#128179; Card</span><span class="fpb">&#127856; PayPal</span><span class="fpb">&#128172; WhatsApp</span></div></div>
+    <div class="fb-brand"><div class="logog" style="width:36px;height:36px;font-size:17px">P</div><div class="bname" style="margin:10px 0 4px">Pleaseme</div><p id="footerDesc">Joyería de Oro Laminado premium. Resistente al agua, sin manchas. Diseñada para quienes saben lo que valen.</p><div class="fpay"><span class="fpb">&#128179; Tarjeta</span><span class="fpb">&#127856; PayPal</span><span class="fpb">&#128172; WhatsApp</span></div></div>
     <div><div class="fct" id="footShopTitle">Tienda</div><span class="fl" onclick="filterAndShow('Collares')">Collares</span><span class="fl" onclick="filterAndShow('Anillos')">Anillos</span><span class="fl" onclick="filterAndShow('Pulseras')">Pulseras</span><span class="fl" onclick="filterAndShow('Aretes')">Aretes</span><span class="fl" onclick="filterAndShow('Sets')">Sets</span><span class="fl" onclick="filterAndShow('')">Ver Todo</span></div>
-    <div><div class="fct" id="footHelpTitle">Ayuda</div><span class="fl" onclick="show('contact')">Shipping Info</span><span class="fl" onclick="show('contact')">Returns</span><span class="fl" onclick="show('byo')">Build Your Own</span><span class="fl" onclick="show('pers')">Trending</span><a class="fl" href="account.html">My Account</a></div>
+    <div><div class="fct" id="footHelpTitle">Ayuda</div><span class="fl" onclick="show('contact')">Información de Envío</span><span class="fl" onclick="show('contact')">Devoluciones</span><span class="fl" onclick="show('byo')">Crea el Tuyo</span><span class="fl" onclick="show('pers')">Personalizado</span><a class="fl" href="account.html">Mi Cuenta</a></div>
     <div><div class="fct" id="footContactTitle">Contacto</div><span class="fl" onclick="openWA('')">&#128172; WhatsApp</span><span class="fl">&#128231; <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="157d7079797a5565797074667078703b767a78">[email&#160;protected]</a></span><span class="fl">Instagram &middot; @pleasemejewels</span></div>
   </div>
   <div class="fbot"><div class="fcp">&copy; <span id="yr"></span> Pleaseme &middot; <span id="footCopy">Oro Laminado</span></div><div style="display:flex;align-items:center;gap:14px">
     <span class="fadm" onclick="openAdminAccess()">&#128274; Admin</span>
-    <a href="tracking.html" style="font-size:11px;color:rgba(240,223,160,.18);cursor:pointer;text-decoration:none;transition:color .2s" onmouseover="this.style.color='rgba(212,175,55,.42)'" onmouseout="this.style.color='rgba(240,223,160,.18)'">&#128666; Track Order</a>
+    <a href="tracking.html" style="font-size:11px;color:rgba(240,223,160,.18);cursor:pointer;text-decoration:none;transition:color .2s" onmouseover="this.style.color='rgba(212,175,55,.42)'" onmouseout="this.style.color='rgba(240,223,160,.18)'">&#128666; Rastrear Pedido</a>
   </div></div>
 </div>
 </footer>
@@ -570,7 +569,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--ln);margin-top:40p
       <div class="tblk"><div><div class="tlbl" id="cartTotalLbl">Total Estimado</div><div style="font-size:11px;color:var(--mu)" id="cartShipLbl">Envío calculado al finalizar</div></div><div class="tval" id="tval">$0.00</div></div>
       <div class="plbl" id="cartPayLbl">¿Cómo deseas pagar?</div>
       <div class="pgd">
-        <div class="popt sel" data-m="card" onclick="selectPay('card')"><div class="poi">&#128179;</div><div class="pon">Card</div></div>
+        <div class="popt sel" data-m="card" onclick="selectPay('card')"><div class="poi">&#128179;</div><div class="pon">Tarjeta</div></div>
         <div class="popt" data-m="paypal" onclick="selectPay('paypal')"><div class="poi">&#127856;</div><div class="pon">PayPal</div></div>
         <div class="popt" data-m="whatsapp" onclick="selectPay('whatsapp')"><div class="poi">&#128172;</div><div class="pon">WhatsApp</div></div>
       </div>
@@ -583,7 +582,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--ln);margin-top:40p
 <!-- PRODUCT MODAL -->
 <div class="pmovl" id="pmovl">
   <div class="pmodal">
-    <div class="pmh"><b id="pmtitle">Product</b><button class="ibt" style="font-size:20px" id="closePM">&#10005;</button></div>
+    <div class="pmh"><b id="pmtitle">Producto</b><button class="ibt" style="font-size:20px" id="closePM">&#10005;</button></div>
     <div class="pmb">
       <div class="pmg">
         <div class="pmm"><img id="pmimg" alt=""/></div>
@@ -610,11 +609,11 @@ footer{position:relative;z-index:1;border-top:1px solid var(--ln);margin-top:40p
 </div>
 
 <!-- IMAGE ZOOM OVERLAY -->
-<div class="zmovl" id="zmovl" role="dialog" aria-label="Image zoom">
-  <button class="zmx" id="zmClose" aria-label="Close">&#10005;</button>
+<div class="zmovl" id="zmovl" role="dialog" aria-label="Ampliar imagen">
+  <button class="zmx" id="zmClose" aria-label="Cerrar">&#10005;</button>
   <div class="zmhint" id="zmhint">Click para zoom · Arrastra para mover</div>
-  <button class="zmnav prev" id="zmPrev" aria-label="Previous">&#8249;</button>
-  <button class="zmnav next" id="zmNext" aria-label="Next">&#8250;</button>
+  <button class="zmnav prev" id="zmPrev" aria-label="Anterior">&#8249;</button>
+  <button class="zmnav next" id="zmNext" aria-label="Siguiente">&#8250;</button>
   <div class="zmfr" id="zmfr">
     <img class="zmimg" id="zmimg" alt="" draggable="false"/>
   </div>
@@ -653,19 +652,19 @@ footer{position:relative;z-index:1;border-top:1px solid var(--ln);margin-top:40p
         </div>
         <div class="field"><label id="ccnumLbl">Número de Tarjeta</label><input id="ccnum" placeholder="0000 0000 0000 0000" maxlength="19" oninput="fmtCard(this)"/></div>
         <div class="f2">
-          <div class="field"><label id="ccexpLbl">Vencimiento MM/AA</label><input id="ccexp" placeholder="MM/YY" maxlength="5" oninput="fmtExp(this)"/></div>
+          <div class="field"><label id="ccexpLbl">Vencimiento MM/AA</label><input id="ccexp" placeholder="MM/AA" maxlength="5" oninput="fmtExp(this)"/></div>
           <div class="field"><label id="cccvvLbl">CVV</label><input id="cccvv" placeholder="123" maxlength="4" type="password"/></div>
         </div>
         <div class="field"><label id="ccaddrLbl">Dirección de Envío</label><input id="ccaddr" placeholder="Calle, ciudad, país"/></div>
         <button class="cobtn cocard" id="payCardBtn" onclick="payCard()" style="margin-top:6px">&#128274; Pagar Seguro</button>
-        <div class="infobox">&#8505; Add your Stripe API key in CFG to process real payments.</div>
+        <div class="infobox">&#8505; Agrega tu clave de Stripe en la configuración para procesar pagos reales.</div>
       </div>
       <div class="chsec" id="co-paypal">
         <div style="text-align:center;padding:14px 0">
           <div style="font-size:40px;margin-bottom:14px">&#127856;</div>
           <p style="font-size:15px;font-weight:300;color:var(--mu);margin-bottom:22px;line-height:1.7" id="ppDesc">Serás redirigido a PayPal para completar tu pago de forma segura.</p>
           <button class="cobtn copaypal" id="ppBtn" onclick="payPP()">&#127856; Continuar con PayPal</button>
-          <div class="infobox" style="margin-top:12px">&#8505; Add your PayPal Business email in CFG to activate.</div>
+          <div class="infobox" style="margin-top:12px">&#8505; Agrega tu correo de PayPal Business en la configuración para activarlo.</div>
         </div>
       </div>
       <div class="chsec" id="co-whatsapp">
@@ -1266,7 +1265,8 @@ function applyLang(){
   ];
   ids.forEach(id=>{
     const el=G(id); if(!el) return;
-    const v=t[id]||t[id.replace('-','')]||'';
+    const k=id.replace(/-(\w)/g,(m,c)=>c.toUpperCase());   // 'nav-home' → 'navHome'
+    const v=t[id]||t[k]||'';
     if(v) el.textContent=v;
   });
   // innerHTML elements (hero title)
@@ -1287,6 +1287,230 @@ function applyLang(){
   if(typeof applyCompanyData==='function') applyCompanyData();
   if(G('coShipAddr')) G('coShipAddr').placeholder = currentLang==='es'?'Calle, ciudad, estado, ZIP':'Street, city, state, ZIP';
   if(G('coBillAddr')) G('coBillAddr').placeholder = currentLang==='es'?'Dirección de facturación':'Billing address';
+  // Resto de textos (diccionario)
+  traducirArbol(document.body);
+  document.documentElement.lang=currentLang;
+}
+
+// ── Traducción del resto de la página ──────────────────────
+// La tienda está escrita en español. En inglés, los textos que no tienen
+// su propio id en T se traducen con este diccionario (también los que se
+// crean después: carrito, avisos, cuenta…). Al volver a español se
+// restaura el texto original.
+const EN_TXT={
+  "Tienda":"Shop",
+  "Crea el Tuyo":"Build Your Own",
+  "Colecciones":"Collections",
+  "Collares":"Necklaces",
+  "Cadenas & colgantes":"Chains & pendants",
+  "Anillos":"Rings",
+  "Clásicos & modernos":"Classic & modern",
+  "Pulseras":"Bracelets",
+  "Cadenas & brazaletes":"Chains & bangles",
+  "Aretes":"Earrings",
+  "Argollas & colgantes":"Hoops & drops",
+  "Colecciones combinadas":"Matching collections",
+  "Tobilleras":"Anklets",
+  "Delicadas & llamativas":"Delicate & bold",
+  "Mezcla & combina":"Mix & match",
+  "Ver Toda la Joyería":"View All Jewelry",
+  "Crea Tu Pieza":"Create Your Piece",
+  "Collar Personalizado":"Custom Necklace",
+  "Anillo Personalizado":"Custom Ring",
+  "Pulsera Personalizada":"Custom Bracelet",
+  "Ver Todo":"View All",
+  "Ver todo":"View all",
+  "Ver Todo →":"View All →",
+  "💳 Tarjeta · PayPal · WhatsApp":"💳 Card · PayPal · WhatsApp",
+  "Desliza":"Scroll",
+  "Personalizado":"Personalized",
+  "Collares con Nombre":"Name Necklaces",
+  "Comprar →":"Shop now →",
+  "Comprar":"Shop Now",
+  "Piedra de Nacimiento":"Birthstone",
+  "Sets con Piedra de Nacimiento":"Birthstone Sets",
+  "Grabado":"Engraved",
+  "Anillos con Inicial":"Initial Rings",
+  "Collares con Nombre y Letra":"Name & Letter Necklaces",
+  "Joyería de Piedra":"Birthstone Jewelry",
+  "Sin resultados.":"No results.",
+  "Nuestra Colección":"Our Collection",
+  "Todas":"All",
+  "Talla Única":"One Size",
+  "Información de Envío":"Shipping Info",
+  "Devoluciones":"Returns",
+  "Mi Cuenta":"My Account",
+  "🚚 Rastrear Pedido":"🚚 Track Order",
+  "Panel Admin":"Admin Panel",
+  "Ingresa la contraseña de administrador":"Enter the admin password",
+  "CONTRASEÑA":"PASSWORD",
+  "🔒 Entrar al Panel Admin":"🔒 Enter Admin Panel",
+  "Cancelar":"Cancel",
+  "❌ Contraseña incorrecta. Intenta de nuevo.":"❌ Wrong password. Please try again.",
+  "Tarjeta":"Card",
+  "💳 Tarjeta":"💳 Card",
+  "Producto":"Product",
+  "Click para zoom · Arrastra para mover":"Click to zoom · Drag to pan",
+  "ℹ Agrega tu clave de Stripe en la configuración para procesar pagos reales.":"ℹ Add your Stripe key in the settings to process real payments.",
+  "ℹ Agrega tu correo de PayPal Business en la configuración para activarlo.":"ℹ Add your PayPal Business email in the settings to activate it.",
+  "Mi cuenta":"My account",
+  "Inicia sesión":"Sign in",
+  "💳 Pago":"💳 Payment",
+  "Mis pedidos":"My orders",
+  "Cargando...":"Loading...",
+  "Cargando pedidos...":"Loading orders...",
+  "Aún no tienes pedidos 🛍":"You have no orders yet 🛍",
+  "Error al cargar pedidos":"Could not load orders",
+  "Información personal":"Personal information",
+  "Nombre":"Name",
+  "Teléfono":"Phone",
+  "Email (no editable)":"Email (not editable)",
+  "Dirección de envío":"Shipping address",
+  "Destinatario":"Recipient",
+  "Dirección":"Address",
+  "Ciudad":"City",
+  "Estado":"State",
+  "País":"Country",
+  "💾 Guardar":"💾 Save",
+  "Método preferido":"Preferred method",
+  "Pago seguro PayPal":"Secure PayPal payment",
+  "Coordinar por chat":"Arrange by chat",
+  "Email de tu cuenta PayPal":"Your PayPal account email",
+  "💾 Guardar preferencias":"💾 Save preferences",
+  "Mensaje al administrador":"Message to the admin",
+  "Asunto":"Subject",
+  "Consulta sobre mi pedido":"Question about my order",
+  "Cambio / devolución":"Exchange / return",
+  "Estado de envío":"Shipping status",
+  "Problema con el pago":"Payment problem",
+  "Otro":"Other",
+  "Número de pedido (opcional)":"Order number (optional)",
+  "Mensaje":"Message",
+  "💬 Enviar por WhatsApp":"💬 Send via WhatsApp",
+  "Se abrirá WhatsApp con tu mensaje para nuestro equipo.":"WhatsApp will open with your message for our team.",
+  "Cambiar contraseña":"Change password",
+  "Contraseña actual":"Current password",
+  "Nueva contraseña":"New password",
+  "Confirmar":"Confirm",
+  "🔐 Cambiar contraseña":"🔐 Change password",
+  "Zona de peligro":"Danger zone",
+  "🗑 Eliminar mi cuenta":"🗑 Delete my account",
+  "Esta acción es permanente. Escribe tu correo para confirmar:":"This action is permanent. Type your email to confirm:",
+  "⚠ Confirmar eliminación":"⚠ Confirm deletion",
+  "✦ Bienvenida":"✦ Welcome",
+  "Inicia sesión para ver tus pedidos, guardar tu dirección y mucho más.":"Sign in to see your orders, save your address and much more.",
+  "→ Iniciar sesión":"→ Sign in",
+  "✦ Crear cuenta":"✦ Create account",
+  "← Cerrar sesión":"← Sign out",
+  "Completa todos los campos.":"Please fill in all fields.",
+  "Contraseña actual incorrecta.":"Current password is incorrect.",
+  "Cuenta no encontrada. Ve a Mi Cuenta para verificar.":"Account not found. Go to My Account to check.",
+  "Debes iniciar sesión.":"You must sign in.",
+  "El correo no coincide.":"The email does not match.",
+  "Error al eliminar.":"Could not delete.",
+  "Error al guardar.":"Could not save.",
+  "Error al guardar. Intenta de nuevo.":"Could not save. Please try again.",
+  "Escribe tu mensaje.":"Please write your message.",
+  "Las contraseñas no coinciden.":"Passwords do not match.",
+  "Sesión expirada.":"Session expired.",
+  "Sesión expirada. Inicia sesión de nuevo.":"Session expired. Please sign in again.",
+  "Instala el catálogo Pleaseme":"Install the Pleaseme catalog",
+  "Para instalarlo abre el catálogo desde su dirección web:":"To install it, open the catalog from its web address:",
+  "Instalar":"Install",
+  "Instálalo y tendrás su icono en tu pantalla de inicio.":"Install it to get its icon on your home screen.",
+  "Instálalo y tendrás su icono en tu escritorio.":"Install it to get its icon on your desktop.",
+  "Idioma / Language":"Language / Idioma",
+  "Buscar joyería...":"Search jewelry...",
+  "Favoritos":"Wishlist",
+  "Joyería personalizada":"Custom jewelry",
+  "Nombre completo":"Full name",
+  "tu@correo.com":"you@email.com",
+  "¿De qué trata tu consulta?":"What is your question about?",
+  "Cuéntanos cómo podemos ayudarte...":"Tell us how we can help...",
+  "Contraseña admin":"Admin password",
+  "Ampliar imagen":"Image zoom",
+  "Cerrar":"Close",
+  "Anterior":"Previous",
+  "Siguiente":"Next",
+  "Como aparece en la tarjeta":"As it appears on the card",
+  "MM/AA":"MM/YY",
+  "Calle, ciudad, país":"Street, city, country",
+  "Ciudad, país, dirección":"City, country, address",
+  "Tu nombre":"Your name",
+  "Nombre en el paquete":"Name on the package",
+  "Calle y número":"Street and number",
+  "Opcional":"Optional",
+  "tu@paypal.com":"you@paypal.com",
+  "Escribe tu consulta aquí...":"Write your question here...",
+  "Mín. 6 caracteres":"Min. 6 characters",
+  "Repite la contraseña":"Repeat the password",
+  "Instalar el catálogo":"Install the catalog",
+  "Ahora no":"Not now",
+};
+const EN_RX=[
+  [/^Desde \$(\d+) →$/,'From $$$1 →'],
+  [/^(\d+) piezas$/,'$1 pieces'],
+];
+const _trOrig=new WeakMap();
+function trEn(txt){
+  const k=txt.replace(/\s+/g,' ').trim();
+  if(!k) return null;
+  if(Object.prototype.hasOwnProperty.call(EN_TXT,k)) return EN_TXT[k];
+  for(const [r,v] of EN_RX){ if(r.test(k)) return k.replace(r,v); }
+  return null;
+}
+const TR_ATTRS=['placeholder','title','aria-label','alt'];
+const TR_SKIP='script,style,textarea,noscript,.szb,.clb,[contenteditable],[data-no-tr]';
+const TR_SKIP_ATTR='.szb,.clb,[data-no-tr]';   // los textos de ayuda de las cajas de texto sí se traducen
+function trNodo(n){
+  const p=n.parentElement; if(!p||p.closest(TR_SKIP)) return;
+  const v=n.nodeValue, o=_trOrig.get(n);
+  if(currentLang==='en'){
+    if(o&&v===o.en) return;
+    const en=trEn(v); if(en==null) return;
+    const nv=v.replace(v.trim(),en);
+    if(nv!==v){ _trOrig.set(n,{es:v,en:nv}); n.nodeValue=nv; }
+  }else if(o){
+    if(v===o.en) n.nodeValue=o.es;
+    _trOrig.delete(n);
+  }
+}
+function trAttrs(el){
+  if(el.closest(TR_SKIP_ATTR)) return;
+  let o=_trOrig.get(el);
+  TR_ATTRS.forEach(a=>{
+    if(!el.hasAttribute(a)) return;
+    const v=el.getAttribute(a);
+    if(currentLang==='en'){
+      if(o&&o[a]&&o[a].en===v) return;
+      const en=trEn(v); if(en==null||en===v) return;
+      if(!o){ o={}; _trOrig.set(el,o); }
+      o[a]={es:v,en}; el.setAttribute(a,en);
+    }else if(o&&o[a]){
+      if(o[a].en===v) el.setAttribute(a,o[a].es);
+      delete o[a];
+    }
+  });
+}
+function traducirArbol(root){
+  if(!root) return;
+  if(root.nodeType===3){ trNodo(root); return; }
+  if(root.nodeType!==1) return;
+  trAttrs(root);
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT|NodeFilter.SHOW_ELEMENT);
+  let n; while((n=w.nextNode())){ if(n.nodeType===3) trNodo(n); else trAttrs(n); }
+}
+const _trObs=new MutationObserver(ms=>{
+  if(currentLang!=='en') return;
+  ms.forEach(m=>{
+    if(m.type==='characterData') trNodo(m.target);
+    else if(m.type==='attributes') trAttrs(m.target);
+    else m.addedNodes.forEach(traducirArbol);
+  });
+});
+function trIniciar(){
+  if(!document.body) return;
+  _trObs.observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:TR_ATTRS});
 }
 
 // ── ADMIN ACCESS ───────────────────────────────────────────
@@ -1433,6 +1657,7 @@ renderCart();
 buildMarquee();
 applyLang();
 // Cargar datos frescos desde Supabase
+trIniciar();
 initStore().then(()=>applyLang());
 
 // ── RENDER ─────────────────────────────────────────────────
@@ -1486,7 +1711,7 @@ function renderToGrid(el,list){
     <img class="pimgm" src="${(p.imgs||p.images||[''])[0]}" alt="${esc(p.name)}" loading="lazy"/>
     <img class="pimga" src="${(p.imgs||p.images||[''])[1]||(p.imgs||p.images||[''])[0]}" alt="" loading="lazy"/>
     <span class="ptag">${esc(p.cat)}</span>
-    ${p.old?'<span class="psale">SALE</span>':''}
+    ${p.old?'<span class="psale">'+(currentLang==='es'?'OFERTA':'SALE')+'</span>':''}
     ${sbT?`<span class="psbadge ${sb}">${sbT}</span>`:''}
     <div class="pquick">
       <button class="qbtn qsec" onclick="event.stopPropagation();openPM('${p.id}')">${t.quickView}</button>
@@ -1906,63 +2131,7 @@ function toast(msg,type,sub){
 }
 </script>
 
-<script>
-(function(){
-  const I18N_STORE = {
-    en:{
-      shopNow:"Shop now",
-      navHome:"HOME",
-      navShop:"SHOP",
-      navBuild:"BUILD YOUR OWN",
-      navTrending:"TRENDING",
-      navNew:"NEW ARRIVALS",
-      navContact:"CONTACT US",
-      brandSub:"LAMINATED GOLD JEWELRY",
-      backToTop:"Back to top",
-      cart:"Cart",
-      account:"Account",
-      searchPh:"Search jewelry...",
-    },
-    es:{
-      shopNow:"Comprar ahora",
-      navHome:"INICIO",
-      navShop:"TIENDA",
-      navBuild:"ARMA TU JOYA",
-      navTrending:"EN TENDENCIA",
-      navNew:"NUEVOS",
-      navContact:"CONTÁCTANOS",
-      brandSub:"JOYERÍA ORO LAMINADO",
-      backToTop:"Volver arriba",
-      cart:"Carrito",
-      account:"Mi cuenta",
-      searchPh:"Buscar joyería...",
-    }
-  };
-  function getLang(){ return localStorage.getItem("pleaseme_lang") || document.documentElement.lang || "en"; }
-  function setLang(l){ const lang=(l==="es"?"es":"en"); localStorage.setItem("pleaseme_lang",lang); document.documentElement.lang=lang; apply(lang); }
-  function t(k){ const lang=getLang(); return (I18N_STORE[lang]&&I18N_STORE[lang][k])||k; }
-  function apply(lang){
-    // common: buttons/labels if present
-    const shopBtn=document.querySelector(".shopnow"); if(shopBtn) shopBtn.textContent=t("shopNow");
-    const accLink=document.querySelector('a[href="account.html"]'); if(accLink) accLink.setAttribute("aria-label", t("account"));
-    const search=document.querySelector(".sbar input"); if(search) search.setAttribute("placeholder", t("searchPh"));
 
-    const brandSub=document.getElementById("brandSub"); if(brandSub) brandSub.textContent=t("brandSub");
-    const navHome=document.getElementById("nav-home"); if(navHome) navHome.textContent=t("navHome");
-    const navShop=document.getElementById("nav-shop"); if(navShop) navShop.childNodes[0].nodeValue=t("navShop")+" ";
-    const navBuild=document.getElementById("nav-build"); if(navBuild) navBuild.childNodes[0].nodeValue=t("navBuild")+" ";
-    const navTrend=document.getElementById("nav-pers"); if(navTrend) navTrend.textContent=t("navTrending");
-    const navNew=document.getElementById("nav-new"); if(navNew) navNew.textContent=t("navNew");
-    const navContact=document.getElementById("nav-contact"); if(navContact) navContact.textContent=t("navContact");
-  }
-  const btn=document.getElementById("langToggle");
-  if(btn){
-    btn.addEventListener("click", ()=> setLang(getLang()==="es"?"en":"es"));
-  }
-  apply(getLang());
-})();
-
-</script>
 <script>
 // ── USER MENU ────────────────────────────────────────────────────
 (function initUserMenu(){
