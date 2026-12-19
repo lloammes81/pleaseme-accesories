@@ -3926,7 +3926,12 @@ function buildInvoicePDF(o){
     // Recuadro cliente
     var addrUsaTxt = o.address_usa||o.shipping_address_usa||'';
     var addrUsaFull = withCasillero(addrUsaTxt, o.casillero||o.casillero_number);
-    var y=HDR+6, INFO_H=22;
+    // Datos del cliente: la dirección se ajusta al ancho de su columna y el recuadro crece si hace falta
+    doc.setFont('helvetica','normal'); doc.setFontSize(7.5);
+    var cliAddr=o.address||o.shipping_address||'';
+    var cliAddrLines=cliAddr ? doc.splitTextToSize(String(cliAddr), (addrUsaTxt ? (W-M*2)/3 : (W-M*2)/2) - 8).slice(0,2) : [];
+    var cliLineas=(o.clientEmail||o.email?1:0)+(o.clientPhone||o.phone?1:0)+cliAddrLines.length;
+    var y=HDR+6, INFO_H=Math.max(22, 16+(cliLineas-1)*4+4);
     fr.apply(null,BG);   doc.roundedRect(M,y,W-M*2,INFO_H,2,2,'F');
     dr.apply(null,LINE); doc.roundedRect(M,y,W-M*2,INFO_H,2,2,'S');
     doc.setFont('helvetica','bold'); doc.setFontSize(7); tr.apply(null,GOLD);
@@ -3937,7 +3942,7 @@ function buildInvoicePDF(o){
     var cy2=y+16;
     if(o.clientEmail||o.email){ doc.text(o.clientEmail||o.email,M+4,cy2); cy2+=4; }
     if(o.clientPhone||o.phone){ doc.text(o.clientPhone||o.phone,M+4,cy2); cy2+=4; }
-    if(o.address||o.shipping_address){ doc.text(o.address||o.shipping_address,M+4,cy2); }
+    if(cliAddrLines.length){ doc.text(cliAddrLines,M+4,cy2); }
 
     var colW=(W-M*2)/3, ex=M+colW+4, mx=addrUsaTxt ? M+colW*2+4 : W/2+4;
     if(addrUsaTxt){

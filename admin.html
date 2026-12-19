@@ -5713,7 +5713,7 @@ window.buildInvoicePDF = function(o){
 
   dTot('Subtotal:',   fmt(subtotal));
   dTot('Envío:',      shipping>0?fmt(shipping):'Gratis',         false,false,shipping===0);
-  dTot('Descuento:',  discount>0?'− '+fmt(discount):'Sin desc.', false,discount>0,discount===0);
+  dTot('Descuento:',  discount>0?'-'+fmt(discount):'Sin desc.', false,discount>0,discount===0);
   y+=2;
   dTot('TOTAL A PAGAR:', fmt(total), true);
 
